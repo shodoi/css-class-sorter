@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Utility Class Sorter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  html {
+    color-scheme: dark;
+  }
+
   :root {
     --bg-0: #0d0f12;
     --bg-1: #15181d;
@@ -13,8 +20,8 @@
     --border: #2a3039;
     --border-soft: #21252c;
     --text-0: #e8eaed;
-    --text-1: #9aa3b0;
-    --text-2: #5d6573;
+    --text-1: #abb6c4;
+    --text-2: #8f9aa8;
     --accent: #7ee0c0;
     --accent-dim: #3f5f54;
     --accent-soft: rgba(126, 224, 192, 0.12);
@@ -30,7 +37,7 @@
     --cat-spacing: #7ee0c0;
     --cat-typography: #f6a6d0;
     --cat-visual: #9ecbff;
-    --cat-other: #6b7280;
+    --cat-other: #969fab;
   }
 
   * { box-sizing: border-box; }
@@ -49,17 +56,17 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 48px 20px 80px;
+    padding: 3rem 1.25rem 5rem;
   }
 
   .wrap {
     width: 100%;
-    max-width: 880px;
+    max-width: 55rem;
   }
 
   /* ---------- Header ---------- */
   .header {
-    margin-bottom: 36px;
+    margin-bottom: 2.25rem;
   }
 
   .eyebrow {
@@ -67,7 +74,7 @@
     align-items: center;
     gap: 8px;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 0.6875rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent);
@@ -75,7 +82,7 @@
     border: 1px solid var(--accent-dim);
     padding: 4px 10px;
     border-radius: 999px;
-    margin-bottom: 16px;
+    margin-bottom: 1rem;
   }
 
   .eyebrow .dot {
@@ -87,18 +94,18 @@
   }
 
   h1 {
-    font-size: 28px;
+    font-size: 1.75rem;
     font-weight: 700;
     letter-spacing: -0.01em;
-    margin: 0 0 8px;
+    margin: 0 0 0.5rem;
   }
 
   .sub {
     color: var(--text-1);
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.7;
     margin: 0;
-    max-width: 560px;
+    max-width: 35rem;
   }
 
   .sub code {
@@ -106,7 +113,7 @@
     background: var(--bg-3);
     padding: 1px 5px;
     border-radius: 4px;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--accent);
   }
 
@@ -114,12 +121,12 @@
   .panel {
     background: var(--bg-1);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 1rem;
     overflow: hidden;
   }
 
   .field-block {
-    padding: 22px 24px 20px;
+    padding: 1.375rem 1.5rem 1.25rem;
   }
 
   .field-label {
@@ -130,7 +137,7 @@
   }
 
   .field-label .label-text {
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -139,7 +146,7 @@
 
   .count-pill {
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--text-2);
   }
 
@@ -149,10 +156,10 @@
     resize: vertical;
     background: var(--bg-0);
     border: 1px solid var(--border-soft);
-    border-radius: 10px;
+    border-radius: 0.625rem;
     color: var(--text-0);
     font-family: var(--mono);
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.7;
     padding: 14px 16px;
     outline: none;
@@ -172,7 +179,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 4px 24px 22px;
+    padding: 0.25rem 1.5rem 1.375rem;
   }
 
   button {
@@ -182,18 +189,27 @@
     outline: none;
   }
 
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   .btn-primary {
     background: var(--accent);
     color: #0c1612;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 0.875rem;
     padding: 11px 22px;
-    border-radius: 9px;
+    border-radius: 0.5625rem;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
     box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+  }
+
+  .btn-primary:focus-visible {
+    border-radius: 0.5625rem;
   }
 
   .btn-primary:hover {
@@ -208,11 +224,15 @@
   .btn-secondary {
     background: transparent;
     color: var(--text-1);
-    font-size: 13px;
+    font-size: 0.8125rem;
     padding: 11px 16px;
-    border-radius: 9px;
+    border-radius: 0.5625rem;
     border: 1px solid var(--border);
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-secondary:focus-visible {
+    border-radius: 0.5625rem;
   }
 
   .btn-secondary:hover {
@@ -224,7 +244,7 @@
   .hint {
     margin-left: auto;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--text-2);
   }
 
@@ -235,7 +255,7 @@
     border-radius: 4px;
     padding: 1px 5px;
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--text-1);
   }
 
@@ -246,21 +266,21 @@
 
   /* ---------- Output block ---------- */
   .output-block {
-    padding: 22px 24px 24px;
+    padding: 1.375rem 1.5rem 1.5rem;
   }
 
   .output-shell {
     position: relative;
     background: var(--bg-0);
     border: 1px solid var(--border-soft);
-    border-radius: 10px;
+    border-radius: 0.625rem;
     padding: 16px;
     min-height: 96px;
   }
 
   .output-code {
     font-family: var(--mono);
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.9;
     color: var(--text-0);
     word-break: break-all;
@@ -286,14 +306,18 @@
     background: var(--bg-2);
     border: 1px solid var(--border);
     color: var(--text-1);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
     padding: 7px 12px;
-    border-radius: 7px;
+    border-radius: 0.4375rem;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .copy-btn:focus-visible {
+    border-radius: 0.4375rem;
   }
 
   .copy-btn:hover {
@@ -316,7 +340,7 @@
   .placeholder-text {
     color: var(--text-2);
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   /* ---------- Legend ---------- */
@@ -331,7 +355,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--text-2);
     font-family: var(--mono);
   }
@@ -345,16 +369,16 @@
 
   /* ---------- Breakdown table ---------- */
   .breakdown {
-    margin-top: 18px;
+    margin-top: 1.125rem;
     border-top: 1px solid var(--border-soft);
-    padding-top: 16px;
+    padding-top: 1rem;
   }
 
   .breakdown-toggle {
     background: none;
     border: none;
     color: var(--text-1);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-family: var(--mono);
     display: flex;
     align-items: center;
@@ -377,7 +401,7 @@
   }
 
   .breakdown-table {
-    margin-top: 14px;
+    margin-top: 0.875rem;
     display: none;
   }
 
@@ -393,7 +417,7 @@
     padding: 7px 4px;
     border-bottom: 1px solid var(--border-soft);
     font-family: var(--mono);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
   }
 
   .breakdown-row:last-child {
@@ -412,21 +436,21 @@
   .breakdown-cat {
     color: var(--text-1);
     text-align: right;
-    font-size: 11px;
+    font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.03em;
   }
 
   .toast {
     position: fixed;
-    bottom: 28px;
+    bottom: 1.75rem;
     left: 50%;
     transform: translateX(-50%) translateY(12px);
     background: var(--bg-3);
     border: 1px solid var(--accent-dim);
     color: var(--accent);
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 0.8125rem;
     padding: 10px 18px;
     border-radius: 999px;
     opacity: 0;
@@ -441,20 +465,20 @@
   }
 
   footer {
-    margin-top: 28px;
+    margin-top: 1.75rem;
     text-align: center;
     color: var(--text-2);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-family: var(--mono);
   }
 
   @media (max-width: 560px) {
-    body { padding: 32px 14px 60px; }
-    h1 { font-size: 22px; }
-    .field-block, .output-block { padding: 18px 16px; }
+    body { padding: 2rem 0.875rem 3.75rem; }
+    h1 { font-size: 1.375rem; }
+    .field-block, .output-block { padding: 1.125rem 1rem; }
     .actions-row { padding: 4px 16px 18px; flex-wrap: wrap; }
     .hint { display: none; }
-    .breakdown-row { grid-template-columns: 22px 1fr 80px; font-size: 11.5px; }
+    .breakdown-row { grid-template-columns: 22px 1fr 80px; font-size: 0.71875rem; }
     .output-code { padding-right: 0; }
     .copy-btn { position: static; margin-top: 12px; width: 100%; justify-content: center; }
   }
@@ -471,15 +495,15 @@
   <div class="panel">
     <div class="field-block">
       <div class="field-label">
-        <span class="label-text">Input</span>
+        <label for="input" class="label-text">Input</label>
         <span class="count-pill" id="inputCount">0 classes</span>
       </div>
-      <textarea id="input" placeholder="u-flex u-flex-col tab:u-gap-32 p-metal-intro__list" spellcheck="false" autocomplete="off"></textarea>
+      <textarea id="input" placeholder="" spellcheck="false" autocomplete="off"></textarea>
     </div>
 
     <div class="actions-row">
       <button class="btn-primary" id="sortBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11M3 12h7M3 17h4M17 4v16m0 0l4-4m-4 4l-4-4"/></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11M3 12h7M3 17h4M17 4v16m0 0l4-4m-4 4l-4-4"/></svg>
         変換
       </button>
       <button class="btn-secondary" id="sampleBtn">サンプルを入力</button>
@@ -491,13 +515,13 @@
 
     <div class="output-block">
       <div class="field-label">
-        <span class="label-text">Output</span>
+        <span class="label-text" id="outputLabel">Output</span>
         <span class="count-pill" id="outputCount"></span>
       </div>
       <div class="output-shell">
-        <pre class="output-code" id="output"><span class="placeholder-text">変換すると、ここに並び替え後のクラスが表示されます</span></pre>
+        <pre class="output-code" id="output" aria-labelledby="outputLabel"><span class="placeholder-text">変換すると、ここに並び替え後のクラスが表示されます</span></pre>
         <button class="copy-btn" id="copyBtn" aria-label="コードをコピー">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
           コピー
         </button>
       </div>
@@ -516,8 +540,8 @@
       </div>
 
       <div class="breakdown">
-        <button class="breakdown-toggle" id="breakdownToggle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        <button class="breakdown-toggle" id="breakdownToggle" aria-expanded="false" aria-controls="breakdownTable">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           内訳を表示
         </button>
         <div class="breakdown-table" id="breakdownTable"></div>
@@ -527,7 +551,7 @@
 
 </div>
 
-<div class="toast" id="toast">コピーしました</div>
+<div class="toast" id="toast" role="status">コピーしました</div>
 
 <script>
 (() => {
@@ -726,7 +750,7 @@
 
   let lastSortedClasses = [];
 
-  const escapeHtml = (str) => str.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const escapeHtml = (str) => str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const updateInputCount = () => {
     const n = $input.value.split(/\s+/).filter(Boolean).length;
@@ -740,6 +764,8 @@
       $breakdownTable.innerHTML = '';
       $breakdownTable.classList.remove('show');
       $breakdownToggle.classList.remove('open');
+      $breakdownToggle.setAttribute('aria-expanded', 'false');
+      $breakdownToggle.lastChild.textContent = ' 内訳を表示';
       lastSortedClasses = [];
       return;
     }
@@ -827,6 +853,7 @@
   $breakdownToggle.addEventListener('click', () => {
     const isOpen = $breakdownTable.classList.toggle('show');
     $breakdownToggle.classList.toggle('open', isOpen);
+    $breakdownToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     $breakdownToggle.lastChild.textContent = isOpen ? ' 内訳を隠す' : ' 内訳を表示';
   });
 
