@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utility Class Sorter</title>
+<style>
+  :root {
+    --bg-0: #0d0f12;
+    --bg-1: #15181d;
+    --bg-2: #1b1f26;
+    --bg-3: #232831;
+    --border: #2a3039;
+    --border-soft: #21252c;
+    --text-0: #e8eaed;
+    --text-1: #9aa3b0;
+    --text-2: #5d6573;
+    --accent: #7ee0c0;
+    --accent-dim: #3f5f54;
+    --accent-soft: rgba(126, 224, 192, 0.12);
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+
+    --cat-accessibility: #f97583;
+    --cat-display: #79b8ff;
+    --cat-flex: #ffab70;
+    --cat-grid: #b392f0;
+    --cat-layout: #ffd166;
+    --cat-sizing: #85e89d;
+    --cat-spacing: #7ee0c0;
+    --cat-typography: #f6a6d0;
+    --cat-visual: #9ecbff;
+    --cat-other: #6b7280;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-0);
+    color: var(--text-0);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 80px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 880px;
+  }
+
+  /* ---------- Header ---------- */
+  .header {
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-dim);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+  }
+
+  .sub {
+    color: var(--text-1);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 560px;
+  }
+
+  .sub code {
+    font-family: var(--mono);
+    background: var(--bg-3);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* ---------- Panel ---------- */
+  .panel {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .field-block {
+    padding: 22px 24px 20px;
+  }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .field-label .label-text {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-1);
+  }
+
+  .count-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-2);
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 96px;
+    resize: vertical;
+    background: var(--bg-0);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    color: var(--text-0);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  textarea::placeholder {
+    color: var(--text-2);
+  }
+
+  textarea:focus {
+    border-color: var(--accent-dim);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .actions-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 24px 22px;
+  }
+
+  button {
+    font-family: var(--sans);
+    cursor: pointer;
+    border: none;
+    outline: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0c1612;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 22px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(126, 224, 192, 0.25);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-1);
+    font-size: 13px;
+    padding: 11px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-2);
+    color: var(--text-0);
+    border-color: var(--text-2);
+  }
+
+  .hint {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-2);
+  }
+
+  .hint kbd {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-1);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border-soft);
+  }
+
+  /* ---------- Output block ---------- */
+  .output-block {
+    padding: 22px 24px 24px;
+  }
+
+  .output-shell {
+    position: relative;
+    background: var(--bg-0);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 16px;
+    min-height: 96px;
+  }
+
+  .output-code {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text-0);
+    word-break: break-all;
+    white-space: pre-wrap;
+    margin: 0;
+    padding-right: 84px;
+  }
+
+  .output-code .cls {
+    display: inline-block;
+    padding: 1px 2px;
+    border-radius: 4px;
+  }
+
+  .output-code .cls + .cls {
+    margin-left: 2px;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--text-1);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .copy-btn:hover {
+    background: var(--bg-3);
+    color: var(--text-0);
+    border-color: var(--text-2);
+  }
+
+  .copy-btn.copied {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-dim);
+  }
+
+  .copy-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .placeholder-text {
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 16px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-2);
+    font-family: var(--mono);
+  }
+
+  .legend-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ---------- Breakdown table ---------- */
+  .breakdown {
+    margin-top: 18px;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 16px;
+  }
+
+  .breakdown-toggle {
+    background: none;
+    border: none;
+    color: var(--text-1);
+    font-size: 12px;
+    font-family: var(--mono);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .breakdown-toggle:hover {
+    color: var(--text-0);
+  }
+
+  .breakdown-toggle svg {
+    width: 10px;
+    height: 10px;
+    transition: transform 0.15s ease;
+  }
+
+  .breakdown-toggle.open svg {
+    transform: rotate(90deg);
+  }
+
+  .breakdown-table {
+    margin-top: 14px;
+    display: none;
+  }
+
+  .breakdown-table.show {
+    display: block;
+  }
+
+  .breakdown-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 110px;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 4px;
+    border-bottom: 1px solid var(--border-soft);
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+
+  .breakdown-row:last-child {
+    border-bottom: none;
+  }
+
+  .breakdown-idx {
+    color: var(--text-2);
+    text-align: right;
+  }
+
+  .breakdown-cls {
+    color: var(--text-0);
+  }
+
+  .breakdown-cat {
+    color: var(--text-1);
+    text-align: right;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--bg-3);
+    border: 1px solid var(--accent-dim);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    color: var(--text-2);
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+
+  @media (max-width: 560px) {
+    body { padding: 32px 14px 60px; }
+    h1 { font-size: 22px; }
+    .field-block, .output-block { padding: 18px 16px; }
+    .actions-row { padding: 4px 16px 18px; flex-wrap: wrap; }
+    .hint { display: none; }
+    .breakdown-row { grid-template-columns: 22px 1fr 80px; font-size: 11.5px; }
+    .output-code { padding-right: 0; }
+    .copy-btn { position: static; margin-top: 12px; width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="eyebrow"><span class="dot"></span>htmlBeautify.mjs ルール準拠</div>
+    <h1>Utility Class Sorter</h1>
+    <p class="sub">マルチクラスのユーティリティクラスをビルド時の整形ルールと同じ順序に並べ替えます。<code>u-</code> と <code>sp:/tab:/pc:</code> プレフィックス付きクラスのみが並べ替え対象で、それ以外のクラス（コンポーネントクラスなど）は元の順序のまま末尾に残ります。</p>
+  </div>
+
+  <div class="panel">
+    <div class="field-block">
+      <div class="field-label">
+        <span class="label-text">Input</span>
+        <span class="count-pill" id="inputCount">0 classes</span>
+      </div>
+      <textarea id="input" placeholder="u-flex u-flex-col tab:u-gap-32 p-metal-intro__list" spellcheck="false" autocomplete="off"></textarea>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn-primary" id="sortBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11M3 12h7M3 17h4M17 4v16m0 0l4-4m-4 4l-4-4"/></svg>
+        変換
+      </button>
+      <button class="btn-secondary" id="sampleBtn">サンプルを入力</button>
+      <button class="btn-secondary" id="clearBtn">クリア</button>
+      <span class="hint"><kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd> で変換</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="output-block">
+      <div class="field-label">
+        <span class="label-text">Output</span>
+        <span class="count-pill" id="outputCount"></span>
+      </div>
+      <div class="output-shell">
+        <pre class="output-code" id="output"><span class="placeholder-text">変換すると、ここに並び替え後のクラスが表示されます</span></pre>
+        <button class="copy-btn" id="copyBtn" aria-label="コードをコピー">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+          コピー
+        </button>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-accessibility)"></span>accessibility</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-display)"></span>display</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-flex)"></span>flex</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-grid)"></span>grid</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-layout)"></span>layout</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-sizing)"></span>sizing</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-spacing)"></span>spacing</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-typography)"></span>typography</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-visual)"></span>visual</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--cat-other)"></span>other / 非対象</span>
+      </div>
+
+      <div class="breakdown">
+        <button class="breakdown-toggle" id="breakdownToggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          内訳を表示
+        </button>
+        <div class="breakdown-table" id="breakdownTable"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>sort logic ported from htmlBeautify.mjs — クライアントサイドのみで動作します</footer>
+</div>
+
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     Sort logic — ported 1:1 from htmlBeautify.mjs beautifyClasses()
+     ========================================================= */
+
+  const orderMap = {
+    accessibility: 1,
+    display: 2,
+    flex: 3,
+    grid: 4,
+    layout: 5,
+    sizing: 6,
+    spacing: 7,
+    typography: 8,
+    visual: 9,
+    other: 10,
+  };
+
+  const isUtilityClass = (className) => {
+    return className.startsWith('u-') || /^(sp|tab|pc):u-/.test(className);
+  };
+
+  const extractNumber = (className) => {
+    const match = className.replace(/^(sp:|tab:|pc:)?u-/, '').match(/^[a-zA-Z-]+(\d+)(?:\D+)?$/);
+    return match ? parseInt(match[1], 10) : null;
+  };
+
+  const hasSamePrefix = (classA, classB) => {
+    const prefixA = classA.replace(/^(sp:|tab:|pc:)?u-/, '').replace(/\d+.*$/, '');
+    const prefixB = classB.replace(/^(sp:|tab:|pc:)?u-/, '').replace(/\d+.*$/, '');
+    return prefixA === prefixB;
+  };
+
+  const categorizeClass = (className) => {
+    const baseClass = className.replace(/^(sp|tab|pc):/, '');
+
+    if (baseClass === 'u-visually-hidden') return 'accessibility';
+
+    if (baseClass.startsWith('u-display-')) return 'display';
+    if (baseClass === 'u-flex' || baseClass === 'u-inline-flex') return 'display';
+
+    if (baseClass.match(/^u-flex-(row|col|wrap|nowrap|1|auto|initial|none)/)) return 'flex';
+    if (baseClass.match(/^u-(grow|shrink)/)) return 'flex';
+
+    if (baseClass.match(/^u-(grid|gap|col-|row-|auto-cols|auto-rows)/)) return 'grid';
+
+    if (baseClass.match(/^u-(justify|align|order)/)) return 'layout';
+
+    if (baseClass.match(/^u-(min-|max-)?(width|height|inline-size|block-size)-/)) return 'sizing';
+
+    if (baseClass.match(/^u-(m|p)[trblxy]?-|^u-margin-|^u-padding-/)) return 'spacing';
+
+    if (baseClass.match(/^u-(font|fz|fw|text|line-height|letter-spacing)/)) return 'typography';
+
+    if (baseClass.match(/^u-radius-/)) return 'visual';
+
+    return 'other';
+  };
+
+  const getGridSubOrder = (className) => {
+    const baseClass = className.replace(/^(sp|tab|pc):/, '');
+    if (baseClass === 'u-grid') return 1;
+    if (baseClass.match(/^u-grid-(cols|rows)/)) return 2;
+    if (baseClass.match(/^u-grid-flow/)) return 3;
+    if (baseClass.match(/^u-auto-(cols|rows)/)) return 4;
+    if (baseClass.match(/^u-(col|row)-(span|start|end)/)) return 5;
+    if (baseClass.match(/^u-gap/)) return 6;
+    return 7;
+  };
+
+  const getFlexSubOrder = (className) => {
+    const baseClass = className.replace(/^(sp|tab|pc):/, '');
+    if (baseClass.match(/^u-flex-(row|col)/)) return 1;
+    if (baseClass.match(/^u-flex-(wrap|nowrap)/)) return 2;
+    if (baseClass.match(/^u-flex-(1|auto|initial|none)/)) return 3;
+    if (baseClass.match(/^u-grow/)) return 4;
+    if (baseClass.match(/^u-shrink/)) return 5;
+    return 6;
+  };
+
+  const getLayoutSubOrder = (className) => {
+    const baseClass = className.replace(/^(sp|tab|pc):/, '');
+    if (baseClass.startsWith('u-justify-content')) return 1;
+    if (baseClass.startsWith('u-justify-items')) return 2;
+    if (baseClass.startsWith('u-align-content')) return 3;
+    if (baseClass.startsWith('u-align-items')) return 4;
+    if (baseClass.startsWith('u-order')) return 5;
+    return 6;
+  };
+
+  const getResponsiveOrder = (className) => {
+    if (className.startsWith('pc:')) return 3;
+    if (className.startsWith('tab:')) return 2;
+    if (className.startsWith('sp:')) return 1;
+    return 1;
+  };
+
+  const getTypographySubOrder = (className) => {
+    const baseClass = className.replace(/^(sp|tab|pc):/, '');
+    if (baseClass.startsWith('u-font')) return 1;
+    if (baseClass.startsWith('u-fz-')) return 2;
+    if (baseClass.startsWith('u-fw-')) return 3;
+    if (baseClass.startsWith('u-line-height')) return 4;
+    if (baseClass.startsWith('u-letter-spacing')) return 5;
+    if (baseClass.startsWith('u-text-align')) return 6;
+    if (baseClass.startsWith('u-text-color')) return 7;
+    if (baseClass.startsWith('u-text-decoration')) return 8;
+    if (baseClass.startsWith('u-text-transform')) return 9;
+    if (baseClass.startsWith('u-text')) return 10;
+    return 11;
+  };
+
+  const sortUtilityClasses = (a, b) => {
+    const categoryA = categorizeClass(a);
+    const categoryB = categorizeClass(b);
+
+    const categoryOrder = orderMap[categoryA] - orderMap[categoryB];
+    if (categoryOrder !== 0) return categoryOrder;
+
+    if (categoryA === 'flex' && categoryB === 'flex') {
+      const d = getFlexSubOrder(a) - getFlexSubOrder(b);
+      if (d !== 0) return d;
+    }
+
+    if (categoryA === 'grid' && categoryB === 'grid') {
+      const d = getGridSubOrder(a) - getGridSubOrder(b);
+      if (d !== 0) return d;
+    }
+
+    if (categoryA === 'layout' && categoryB === 'layout') {
+      const d = getLayoutSubOrder(a) - getLayoutSubOrder(b);
+      if (d !== 0) return d;
+    }
+
+    if (categoryA === 'typography' && categoryB === 'typography') {
+      const d = getTypographySubOrder(a) - getTypographySubOrder(b);
+      if (d !== 0) return d;
+    }
+
+    const respA = getResponsiveOrder(a);
+    const respB = getResponsiveOrder(b);
+    if (respA !== respB) return respA - respB;
+
+    if (hasSamePrefix(a, b)) {
+      const numA = extractNumber(a);
+      const numB = extractNumber(b);
+      if (numA !== null && numB !== null) return numA - numB;
+    }
+
+    return a.localeCompare(b);
+  };
+
+  const sortClassString = (classStr) => {
+    const classes = classStr.split(/\s+/).filter(Boolean);
+    const utilityClasses = classes.filter(isUtilityClass);
+    const otherClasses = classes.filter((c) => !isUtilityClass(c));
+    const sortedUtilityClasses = [...utilityClasses].sort(sortUtilityClasses);
+    return {
+      sorted: [...sortedUtilityClasses, ...otherClasses],
+      utilityClasses: sortedUtilityClasses,
+      otherClasses,
+    };
+  };
+
+  const categoryColorVar = (cls) => {
+    if (!isUtilityClass(cls)) return 'var(--cat-other)';
+    return `var(--cat-${categorizeClass(cls)})`;
+  };
+
+  const categoryLabel = (cls) => {
+    if (!isUtilityClass(cls)) return '— (非対象)';
+    return categorizeClass(cls);
+  };
+
+  /* =========================================================
+     UI wiring
+     ========================================================= */
+
+  const $input = document.getElementById('input');
+  const $output = document.getElementById('output');
+  const $sortBtn = document.getElementById('sortBtn');
+  const $sampleBtn = document.getElementById('sampleBtn');
+  const $clearBtn = document.getElementById('clearBtn');
+  const $copyBtn = document.getElementById('copyBtn');
+  const $inputCount = document.getElementById('inputCount');
+  const $outputCount = document.getElementById('outputCount');
+  const $toast = document.getElementById('toast');
+  const $breakdownToggle = document.getElementById('breakdownToggle');
+  const $breakdownTable = document.getElementById('breakdownTable');
+
+  const SAMPLE = 'tab:u-gap-32 p-metal-intro__list u-flex u-visually-hidden u-flex-col pc:u-justify-content-between u-fz-18 u-p-16';
+
+  let lastSortedClasses = [];
+
+  const escapeHtml = (str) => str.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const updateInputCount = () => {
+    const n = $input.value.split(/\s+/).filter(Boolean).length;
+    $inputCount.textContent = `${n} class${n === 1 ? '' : 'es'}`;
+  };
+
+  const renderOutput = (sortedClasses) => {
+    if (sortedClasses.length === 0) {
+      $output.innerHTML = '<span class="placeholder-text">変換すると、ここに並び替え後のクラスが表示されます</span>';
+      $outputCount.textContent = '';
+      $breakdownTable.innerHTML = '';
+      $breakdownTable.classList.remove('show');
+      $breakdownToggle.classList.remove('open');
+      lastSortedClasses = [];
+      return;
+    }
+
+    lastSortedClasses = sortedClasses;
+
+    const html = sortedClasses
+      .map((cls) => `<span class="cls" style="background:color-mix(in srgb, ${categoryColorVar(cls)} 16%, transparent); color:${categoryColorVar(cls)}">${escapeHtml(cls)}</span>`)
+      .join(' ');
+    $output.innerHTML = html;
+    $outputCount.textContent = `${sortedClasses.length} class${sortedClasses.length === 1 ? '' : 'es'}`;
+
+    $breakdownTable.innerHTML = sortedClasses
+      .map((cls, i) => `
+        <div class="breakdown-row">
+          <span class="breakdown-idx">${i + 1}</span>
+          <span class="breakdown-cls">${escapeHtml(cls)}</span>
+          <span class="breakdown-cat" style="color:${categoryColorVar(cls)}">${categoryLabel(cls)}</span>
+        </div>
+      `)
+      .join('');
+  };
+
+  const doSort = () => {
+    const raw = $input.value.trim();
+    if (!raw) {
+      renderOutput([]);
+      return;
+    }
+    const { sorted } = sortClassString(raw);
+    renderOutput(sorted);
+  };
+
+  const showToast = (msg) => {
+    $toast.textContent = msg;
+    $toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => $toast.classList.remove('show'), 1600);
+  };
+
+  $sortBtn.addEventListener('click', doSort);
+
+  $sampleBtn.addEventListener('click', () => {
+    $input.value = SAMPLE;
+    updateInputCount();
+    doSort();
+  });
+
+  $clearBtn.addEventListener('click', () => {
+    $input.value = '';
+    updateInputCount();
+    renderOutput([]);
+    $input.focus();
+  });
+
+  $input.addEventListener('input', updateInputCount);
+
+  $input.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      e.preventDefault();
+      doSort();
+    }
+  });
+
+  $copyBtn.addEventListener('click', async () => {
+    if (lastSortedClasses.length === 0) return;
+    const text = lastSortedClasses.join(' ');
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    $copyBtn.classList.add('copied');
+    showToast('コピーしました');
+    setTimeout(() => $copyBtn.classList.remove('copied'), 1200);
+  });
+
+  $breakdownToggle.addEventListener('click', () => {
+    const isOpen = $breakdownTable.classList.toggle('show');
+    $breakdownToggle.classList.toggle('open', isOpen);
+    $breakdownToggle.lastChild.textContent = isOpen ? ' 内訳を隠す' : ' 内訳を表示';
+  });
+
+  updateInputCount();
+})();
+</script>
+</body>
+</html>
